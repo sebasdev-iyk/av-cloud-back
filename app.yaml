@@ -1,13 +1,15 @@
-runtime: go1.21
+runtime: go121
 
 env_variables:
   # Variables para Google Cloud
-  GOOGLE_CLOUD_PROJECT: "your-project-id"
-  GOOGLE_CLOUD_BUCKET_NAME: "your-bucket-name"
+  GOOGLE_CLOUD_PROJECT: "sebastian-470722"
+  GOOGLE_CLOUD_BUCKET_NAME: "exposicion-articulos-bucket"
   
   # Variables para la base de datos
   # Para producción, usar Cloud SQL con conexión por socket
-  DATABASE_URL: "postgres://user:password@/database_name?host=/cloudsql/project:region:instance"
+  # Using SQLite for now to get the application running
+  DATABASE_URL: "./test.db"
+  TEST_DB: "sqlite"
   
   # Llave para firmar sesiones - debe tener al menos 32 caracteres
   SESSION_KEY: "your-very-secure-session-key-at-least-32-characters"
@@ -15,8 +17,6 @@ env_variables:
 automatic_scaling:
   min_instances: 0
   max_instances: 10
-  cpu_utilization:
-    target_utilization: 0.6
 
 # Configuración de seguridad
 handlers:

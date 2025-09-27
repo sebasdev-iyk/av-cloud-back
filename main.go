@@ -12,27 +12,24 @@ import (
 	"av-cloud/utils"
 
 	"github.com/gorilla/mux"
-	"github.com/gorilla/sessions"
 	"google.golang.org/api/option"
 	"google.golang.org/api/storage/v1"
 )
 
 var (
-	// Key para firmar las sesiones
-	key = []byte("mi-llave-secreta-32-caracteres")
-	// Store para manejar las sesiones
-	store = sessions.NewCookieStore(key)
 	// Variable global para el cliente de Cloud Storage
 	storageClient *storage.Service
 )
 
 func main() {
 	// Configurar el contexto
+	
 	ctx := context.Background()
 	
 	// Obtener variables de entorno
 	projectID := os.Getenv("GOOGLE_CLOUD_PROJECT")
 	bucketName := os.Getenv("GOOGLE_CLOUD_BUCKET_NAME")
+	sessionKey := os.Getenv("SESSION_KEY")
 	
 	if projectID == "" {
 		log.Fatal("La variable de entorno GOOGLE_CLOUD_PROJECT es requerida")
@@ -40,6 +37,10 @@ func main() {
 	
 	if bucketName == "" {
 		log.Fatal("La variable de entorno GOOGLE_CLOUD_BUCKET_NAME es requerida")
+	}
+
+	if sessionKey == "" {
+		log.Fatal("La variable de entorno SESSION_KEY es requerida")
 	}
 
 	// Inicializar el cliente de Cloud Storage
@@ -98,7 +99,7 @@ func main() {
 // Middleware para autenticación
 func authMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		session, err := store.Get(r, "session-name")
+		session, err := handlers.Store.Get(r, "session-name")
 		if err != nil {
 			http.Error(w, "Error al obtener la sesión", http.StatusInternalServerError)
 			return
@@ -120,7 +121,7 @@ func authMiddleware(next http.Handler) http.Handler {
 // Middleware para verificar permisos de administrador
 func adminMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		session, err := store.Get(r, "session-name")
+		session, err := handlers.Store.Get(r, "session-name")
 		if err != nil {
 			http.Error(w, "Error al obtener la sesión", http.StatusInternalServerError)
 			return
