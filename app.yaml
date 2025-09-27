@@ -1,0 +1,32 @@
+runtime: go1.21
+
+env_variables:
+  # Variables para Google Cloud
+  GOOGLE_CLOUD_PROJECT: "your-project-id"
+  GOOGLE_CLOUD_BUCKET_NAME: "your-bucket-name"
+  
+  # Variables para la base de datos
+  # Para producción, usar Cloud SQL con conexión por socket
+  DATABASE_URL: "postgres://user:password@/database_name?host=/cloudsql/project:region:instance"
+  
+  # Llave para firmar sesiones - debe tener al menos 32 caracteres
+  SESSION_KEY: "your-very-secure-session-key-at-least-32-characters"
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 10
+  cpu_utilization:
+    target_utilization: 0.6
+
+# Configuración de seguridad
+handlers:
+# Servir archivos estáticos directamente
+- url: /static
+  static_dir: static
+  expiration: "1d"
+
+# Manejar todas las demás rutas con la aplicación
+- url: /.*
+  script: auto
+  secure: always  # Requiere HTTPS
+  redirect_http_response_code: 301

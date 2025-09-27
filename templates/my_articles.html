@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Artículos - Aplicación de Artículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Aplicación de Artículos</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">Usuario: {{.User.Name}}</span>
+                <a class="nav-link" href="/logout">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Mis Artículos</h1>
+        <p>Aquí puedes ver y gestionar los artículos que has subido.</p>
+        
+        <a href="/user/upload" class="btn btn-primary mb-3">Subir Nuevo Artículo</a>
+        
+        {{range .Articles}}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{.Title}}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">Por: {{.Author}}</h6>
+                <p class="card-text">{{.Description}}</p>
+                <div class="d-flex justify-content-between">
+                    {{if .FilePath}}
+                    <a href="/articulo/{{.ID}}?download=true" class="btn btn-sm btn-outline-primary">Descargar</a>
+                    {{end}}
+                    <div>
+                        <a href="/user/edit-article/{{.ID}}" class="btn btn-sm btn-outline-secondary">Editar</a>
+                        <small class="text-muted ms-2">ID: {{.ID}}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{else}}
+        <p>No tienes artículos subidos aún.</p>
+        {{end}}
+        
+        <a href="/user" class="btn btn-secondary">Volver al Panel</a>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

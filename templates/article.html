@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Article.Title}} - Aplicación de Artículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Aplicación de Artículos</a>
+            <div class="navbar-nav ms-auto">
+                {{if .User}}
+                    <span class="navbar-text me-3">Bienvenido, {{.User.Name}}</span>
+                    <a class="nav-link" href="/logout">Cerrar Sesión</a>
+                {{else}}
+                    <a class="nav-link" href="/login">Iniciar Sesión</a>
+                {{end}}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Inicio</a></li>
+                <li class="breadcrumb-item active">{{.Article.Title}}</li>
+            </ol>
+        </nav>
+        
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">{{.Article.Title}}</h2>
+                {{if .Article.FilePath}}
+                <a href="{{.Article.FilePath}}" class="btn btn-success">Descargar Artículo</a>
+                {{end}}
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Por: {{.Article.Author}}</h5>
+                <h6 class="text-muted">Usuario: {{.Article.UserName}}</h6>
+                <p class="card-text">{{.Article.Description}}</p>
+                <small class="text-muted">Publicado: {{.Article.CreatedAt}}</small>
+            </div>
+            {{if .Article.FilePath}}
+            <div class="card-footer">
+                <a href="/articulo/{{.Article.ID}}?download=true" class="btn btn-success">Descargar Artículo</a>
+            </div>
+            {{end}}
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

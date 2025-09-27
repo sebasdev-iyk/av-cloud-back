@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Usuario - Aplicación de Artículos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/">Aplicación de Artículos</a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">Bienvenido, {{.User.Name}}</span>
+                <a class="nav-link" href="/logout">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h1>Panel de Usuario</h1>
+        <p class="text-muted">Rol: {{.User.Role}}</p>
+        <p>Esta es el área de usuario. Aquí puedes gestionar tus artículos.</p>
+        
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Acciones</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><a href="/user/upload">Subir Artículo</a></li>
+                            <li class="list-group-item"><a href="/user/my-articles">Mis Artículos</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-9">
+                <h2>Mis Artículos</h2>
+                {{range .Articles}}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">{{.Title}}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Por: {{.Author}}</h6>
+                        <p class="card-text">{{.Description}}</p>
+                        {{if .FilePath}}
+                        <a href="/articulo/{{.ID}}?download=true" class="btn btn-sm btn-outline-primary">Descargar</a>
+                        {{end}}
+                    </div>
+                </div>
+                {{else}}
+                <p>No tienes artículos subidos aún.</p>
+                {{end}}
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

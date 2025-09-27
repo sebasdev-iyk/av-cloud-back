@@ -1,0 +1,56 @@
+# Pasos para crear la aplicación web con Google Cloud
+
+## Paso 1: Configuración del proyecto en Google Cloud
+- Crear proyecto en Google Cloud Console
+- Habilitar APIs requeridas
+- Configurar gcloud CLI
+
+## Paso 2: Preparar el entorno de desarrollo
+- Crear estructura de proyecto Go
+- Configurar dependencias
+- Configurar variables de entorno
+
+## Paso 3: Implementar autenticación
+- Crear sistema de login
+- Implementar roles de usuario/administrador
+- Configurar sesiones
+
+## Paso 4: Configurar Cloud SQL
+- Crear instancia de Cloud SQL
+- Definir esquema de base de datos
+- Conectar aplicación a Cloud SQL
+
+## Paso 5: Configurar Cloud Storage
+- Crear bucket para almacenar artículos
+- Implementar funcionalidad de carga/descarga
+- Manejar permisos de archivos
+
+## Paso 6: Desarrollar vistas de usuario
+- Crear página principal con artículos
+- Implementar vista detallada de artículos
+- Diseñar panel de usuario
+
+## Paso 7: Desarrollar panel de administrador
+- Implementar funcionalidad de creación de cuentas
+- Crear panel para administrar usuarios
+- Asegurar rutas de administrador
+
+## Paso 8: Implementar funcionalidades de usuario
+- Permitir subida de artículos
+- Crear interfaz para editar artículos
+- Visualizar artículos del usuario
+
+## Paso 9: Implementar la interfaz de usuario
+- Crear plantillas HTML
+- Agregar estilos CSS
+- Implementar interacciones con JavaScript
+
+## Paso 10: Desplegar en App Engine
+- Configurar app.yaml
+- Desplegar aplicación
+- Probar funcionalidades completas
+
+## Paso 11: Configurar dominio y seguridad
+- Configurar HTTPS
+- Ajustar permisos de acceso
+- Validar seguridad de la aplicación

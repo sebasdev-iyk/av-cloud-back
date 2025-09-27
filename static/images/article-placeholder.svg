@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <rect width="300" height="200" fill="#f8f9fa"/>
+  <text x="150" y="100" text-anchor="middle" fill="#6c757d" font-family="Arial" font-size="16">
+    Imagen de Artículo
+  </text>
+  <path d="M80 80 L220 80 L220 120 L80 120 Z" fill="#e9ecef"/>
+  <text x="150" y="110" text-anchor="middle" fill="#495057" font-family="Arial" font-size="12">
+    Vista previa
+  </text>
+</svg>
